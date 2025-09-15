@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+
+<VBox alignment="CENTER" spacing="10.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.assignment1.HelloController">
+  <padding>
+    <Insets bottom="20.0" left="20.0" right="20.0"/>
+  </padding>
+
+  <TabPane fx:id="tabPane">
+
+    <Tab text="Customers" closable="false">
+      <VBox>
+        <padding>
+          <Insets top="10"/>
+        </padding>
+        <HBox spacing="10">
+          <Label text="Enter Customer Name"  />
+          <TextField maxWidth="150" fx:id="nameField"/>
+
+          <Label text="Enter Customer ID to remove"/>
+          <TextField maxWidth="150" fx:id="removeField" onAction="#onRemove"/>
+        </HBox>
+
+        <HBox spacing="10">
+          <Label text="Enter Customer Email"  />
+          <TextField maxWidth="150" fx:id="emailField"/>
+        </HBox>
+
+        <HBox spacing="10">
+          <Label text="Enter Customer Date of Birth"  />
+          <TextField maxWidth="150" fx:id="dobField" promptText="dd/MM/yyyy"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="5">
+            <Button text="Add" onAction="#onAdd"/>
+            <Button text="Remove" onAction="#onRemove"/>
+            <Button text="List" onAction="#onList"/>
+            <Text fx:id="systemText"/>
+
+        </HBox>
+
+
+        <TextArea fx:id="displayArea" editable="false"
+        text="ID    |Name                                    | Email                                            | Date of Birth  " />
+
+        <HBox alignment="CENTER_RIGHT" spacing="5">
+          <Button text="Save" onAction="#saveData" />
+          <Button text="Load" onAction="#loadData" />
+          <Button text="Exit" onAction="#onExit" />
+        </HBox>
+      </VBox>
+    </Tab>
+
+    <Tab text="Purchase" closable="false">
+      <VBox>
+        <HBox spacing="10">
+
+          <padding>
+            <Insets top="10"/>
+          </padding>
+
+          <Label text="Select Customer:" />
+          <ComboBox minWidth="150" fx:id="customerComboBox"/>
+          <Button text="Customer Info" onAction="#onCustomerInfo"/>
+
+          <Label text="Select Product:" />
+          <ComboBox minWidth="150" fx:id="productComboBox"/>
+
+          <Button text="Product Info" onAction="#onProductInfo"/>
+        </HBox>
+
+        <HBox spacing="10">
+          <Label text="Select Quantity:" />
+          <Spinner fx:id="quantityField" min="1" max="100" initialValue="1"/>
+        </HBox>
+
+        <HBox spacing="10">
+          <Label text="Total:" />
+          <Text fx:id="totalText" text="€0.00"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="5">
+          <HBox>
+            <Button text="Confirm Purchase" onAction="#onPurchase"/>
+            <Button text="Reset" onAction="#onReset"/>
+            <Button text="List" onAction="#onPurchaseList"/>
+            <Text fx:id="purchaseSystemText"/>
+          </HBox>
+
+          <Region HBox.hgrow="ALWAYS"/>
+
+          <HBox>
+            <Text text = "Order by: "/>
+            <Button text="Name" onAction="#onOrderName"/>
+            <Button text="Date Purchased" onAction="#onOrderDate"/>
+          </HBox>
+        </HBox>
+
+        <TextArea fx:id="purchaseDisplayArea" editable="false"
+                  text="Customer Name                                    | Product Name                                            | Quantity        | Purchase Date  " />
+
+        <HBox alignment="CENTER_RIGHT" spacing="5">
+          <Button text="Save" onAction="#saveData"/>
+          <Button text="Load" onAction="#loadData"/>
+          <Button text="Exit" onAction="#onExit" />
+        </HBox>
+
+      </VBox>
+    </Tab>
+
+    <Tab text="Maintenance" closable="false">
+      <VBox>
+        <HBox spacing="10">
+
+          <padding>
+            <Insets top="10"/>
+          </padding>
+
+          <Label text="Enter Product Name"  />
+          <TextField maxWidth="150" fx:id="ProductNameField"/>
+
+          <Label text="Enter Product ID to remove"/>
+          <TextField maxWidth="150" fx:id="ProductRemoveField" onAction="#onProductRemove"/>
+        </HBox>
+
+        <HBox spacing="10">
+          <Label text="Enter Product Stock"  />
+          <TextField maxWidth="150" fx:id="ProductStockField"/>
+        </HBox>
+
+        <HBox spacing="10">
+          <Label text="Enter Product Price"  />
+          <TextField maxWidth="150" fx:id="ProductPriceField"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="5">
+          <Button text="Add" onAction="#onProductAdd"/>
+          <Button text="Remove" onAction="#onProductRemove"/>
+          <Button text="List" onAction="#onProductList"/>
+          <Text fx:id="ProductSystemText"/>
+
+        </HBox>
+
+
+        <TextArea fx:id="ProductDisplayArea" editable="false"
+                  text="ID    |Name                                    | Type                                            | Price  " />
+
+        <HBox alignment="CENTER_RIGHT" spacing="5">
+          <Button text="Save" onAction="#saveData" />
+          <Button text="Load" onAction="#loadData" />
+          <Button text="Exit" onAction="#onExit" />
+        </HBox>
+      </VBox>
+    </Tab>
+  </TabPane>
+
+</VBox>
+
